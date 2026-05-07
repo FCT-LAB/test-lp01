@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トリミング嫌いは性格じゃない。環境で変わる。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --charcoal: #1C1C1C;
+    --soft-charcoal: #3A3530;
+    --muted: #8A8480;
+    --accent: #6B5C4E;
+    --accent-light: #C4B5A7;
+    --accent-pale: #EDE6DE;
+    --warm-brown: #A08070;
+    --gold: #C9A96E;
+    --line-green: #00B900;
+    --divider: rgba(100,90,80,0.15);
+    --serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    background: var(--cream);
+  }
+
+  body {
+    font-family: var(--serif);
+    background: var(--cream);
+    color: var(--charcoal);
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--charcoal);
+    padding: 80px 32px 68px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -30px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.04);
+  }
+  .hero-eyebrow {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 400;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,169,110,0.3);
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: 31px;
+    line-height: 1.75;
+    color: #FAF7F2;
+    font-weight: 400;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+  .hero-headline em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 15px;
+    line-height: 2.1;
+    color: rgba(250,247,242,0.62);
+    margin-bottom: 48px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+  .hero-cta {
+    display: block;
+    background: var(--line-green);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 20px 24px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+    position: relative;
+  }
+  .hero-cta::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2C6.477 2 2 6.145 2 11.243c0 3.25 1.73 6.122 4.376 7.855V22l3.978-2.19c.535.148 1.1.229 1.646.229 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+    margin-right: 8px;
+    margin-top: -2px;
+  }
+  .hero-cta-note {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(250,247,242,0.35);
+    margin-top: 14px;
+    letter-spacing: 0.12em;
+    font-family: var(--serif);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 72px 32px;
+  }
+  section + section {
+    border-top: 1px solid var(--divider);
+  }
+
+  .label {
+    font-family: var(--serif);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--warm-brown);
+    margin-bottom: 22px;
+    font-weight: 400;
+  }
+
+  .serif-heading {
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.8;
+    font-weight: 400;
+    color: var(--soft-charcoal);
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+  .serif-heading em {
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 6px;
+  }
+
+  .body-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--soft-charcoal);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROBLEM GRID ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 36px 0;
+  }
+  .problem-cell {
+    background: var(--charcoal);
+    color: #FAF7F2;
+    padding: 22px 16px;
+    font-family: var(--serif);
+    font-size: 18px;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+  .problem-cell:first-child { border-radius: 2px 0 0 0; }
+  .problem-cell:nth-child(2) { border-radius: 0 2px 0 0; }
+  .problem-cell:nth-child(3) { border-radius: 0 0 0 2px; }
+  .problem-cell:last-child { border-radius: 0 0 2px 0; }
+
+  .callout-box {
+    background: var(--accent-pale);
+    border-left: 3px solid var(--gold);
+    padding: 22px 22px;
+    margin: 32px 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--soft-charcoal);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .callout-box strong {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── STORY INDENT ── */
+  .story-indent {
+    border-left: 2px solid var(--accent-light);
+    padding-left: 22px;
+    margin: 32px 0;
+  }
+
+  /* ── LOOP DIAGRAM ── */
+  .loop-wrap {
+    margin: 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .loop-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .loop-step:last-child { border-bottom: none; }
+  .loop-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    flex-shrink: 0;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-top: 2px;
+  }
+  .loop-text {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--soft-charcoal);
+    letter-spacing: 0.02em;
+    padding-top: 8px;
+  }
+  .loop-arrow {
+    text-align: center;
+    color: var(--warm-brown);
+    font-size: 18px;
+    padding: 4px 0;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--soft-charcoal);
+    padding: 72px 32px;
+    border-top: none !important;
+  }
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: -16px;
+    opacity: 0.6;
+    font-weight: 300;
+  }
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.9;
+    color: #FAF7F2;
+    font-weight: 300;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .quote-author {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* ── VOICE CARDS ── */
+  .voice-card {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 22px 22px;
+    margin-bottom: 14px;
+  }
+  .voice-card p {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--soft-charcoal);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .voice-tag {
+    font-family: var(--serif);
+    font-size: 10px;
+    color: var(--warm-brown);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+
+  /* ── SOLUTION LIST ── */
+  .solution-list {
+    margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .solution-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+  }
+  .solution-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+  .solution-item p {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--soft-charcoal);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── OFFER ── */
+  .offer-section {
+    background: var(--warm-white);
+  }
+  .offer-card {
+    background: var(--charcoal);
+    color: #FAF7F2;
+    border-radius: 2px;
+    padding: 34px 26px;
+    margin: 30px 0;
+  }
+  .offer-card-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 26px;
+    line-height: 1.8;
+    border-bottom: 1px solid rgba(250,247,242,0.15);
+    padding-bottom: 18px;
+    letter-spacing: 0.03em;
+  }
+  .offer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(250,247,242,0.08);
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(250,247,242,0.8);
+    letter-spacing: 0.02em;
+  }
+  .offer-item:last-child { border-bottom: none; }
+  .offer-check {
+    color: var(--gold);
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  /* ── CTA BUTTONS ── */
+  .cta-button-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 20px 24px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+    margin-top: 28px;
+  }
+  .cta-button-line svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .cta-sub {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FILTER SECTION ── */
+  .filter-section {
+    background: var(--charcoal);
+    padding: 72px 32px;
+    border-top: none !important;
+  }
+  .filter-label {
+    font-family: var(--serif);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 22px;
+    font-weight: 400;
+  }
+  .filter-heading {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.8;
+    font-weight: 400;
+    color: #FAF7F2;
+    margin-bottom: 36px;
+    letter-spacing: 0.03em;
+  }
+  .filter-not {
+    padding: 22px 22px;
+    border-left: 2px solid rgba(250,247,242,0.12);
+    margin-bottom: 30px;
+  }
+  .filter-not p {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 2.1;
+    color: rgba(250,247,242,0.4);
+    letter-spacing: 0.02em;
+  }
+  .filter-bridge {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 22px;
+  }
+  .filter-for {
+    padding: 22px 22px;
+    border-left: 2px solid var(--gold);
+  }
+  .filter-for p {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 2.2;
+    color: rgba(250,247,242,0.88);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── FOOTER ── */
+  .footer-section {
+    padding: 72px 32px 96px;
+  }
+  .footer-serif {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 2;
+    font-weight: 400;
+    color: var(--soft-charcoal);
+    margin-bottom: 40px;
+    letter-spacing: 0.03em;
+  }
+  .footer-serif em {
+    font-style: normal;
+    color: var(--warm-brown);
+  }
+  .final-cta-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 20px 24px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .final-cta-line svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .final-cta-alt {
+    display: block;
+    background: transparent;
+    color: var(--warm-brown);
+    text-decoration: none;
+    text-align: center;
+    padding: 16px 24px;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+  }
+
+  /* ── ORNAMENT ── */
+  .ornament {
+    text-align: center;
+    color: var(--accent-light);
+    font-size: 14px;
+    padding: 8px 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* ── LINE ICON SVG ── */
+  .line-icon-svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @media (max-width: 390px) {
+    .hero-headline { font-size: 27px; }
+    section { padding: 60px 24px; }
+    .quote-section, .filter-section { padding: 60px 24px; }
+    .footer-section { padding: 60px 24px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <p class="hero-eyebrow">Dog Grooming</p>
+  <h1 class="hero-headline">
+    「トリミング行くよ」<br>
+    その一言で<br>
+    <em>震える子</em>を見るたびに、<br>
+    "仕方ない"と<br>
+    思っていませんか。
+  </h1>
+  <p class="hero-sub">
+    実はそれ、犬が悪いんじゃない。<br>
+    怖かった記憶が、そうさせているだけ。<br>
+    <br>
+    環境が変われば、<br>
+    犬は自分からサロンへ向かいます。
+  </p>
+  <a href="https://line.me/R/ti/p/@youraccount" class="hero-cta">
+    <svg class="line-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 3.25 1.73 6.122 4.376 7.855V22l3.978-2.19c.535.148 1.1.229 1.646.229 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2z"/></svg>
+    LINEで相談する
+  </a>
+  <p class="hero-cta-note">無料 ・ 返信は営業時間内にお送りします</p>
+</div>
+
+<!-- ── SECTION 1：問題提起 ── -->
+<section>
+  <p class="label">— あなたの犬の話</p>
+  <h2 class="serif-heading">
+    こんな場面、<br>
+    心当たりはありませんか？
+  </h2>
+
+  <div class="problem-grid">
+    <div class="problem-cell">震える</div>
+    <div class="problem-cell">暴れる</div>
+    <div class="problem-cell">鳴く</div>
+    <div class="problem-cell">嫌がる</div>
+  </div>
+
+  <div class="callout-box">
+    「仕方ないよね、<br>うちの子はこういう性格だから」<br>
+    <br>
+    そう思って、<strong>あきらめていませんか。</strong>
+  </div>
+
+  <p class="body-text">
+    もし人間の子供が、美容室へ行くたびに震え、怯え、逃げようとしていたら。
+    <br><br>
+    「まあ仕方ないよね」では、誰も終わらせないはずです。
+  </p>
+
+  <div class="story-indent">
+    <p class="body-text">
+      なのに犬になると、それが当たり前になっている。<br><br>
+      業界全体が、そこに慣れてしまっている。<br><br>
+      私はずっと、それに違和感があった。
+    </p>
+  </div>
+</section>
+
+<!-- ── SECTION 2：負のループ ── -->
+<section style="background: var(--warm-white);">
+  <p class="label">— なぜ繰り返すのか</p>
+  <h2 class="serif-heading">
+    嫌な記憶は、<br>
+    <em>積み重なっていく</em>。
+  </h2>
+
+  <p class="body-text">
+    犬は、経験をちゃんと覚えています。
+  </p>
+
+  <div class="loop-wrap">
+    <div class="loop-step">
+      <div class="loop-icon">一</div>
+      <div class="loop-text">急かされた、押さえつけられた、<br>大きな音が怖かった。</div>
+    </div>
+    <div class="loop-arrow">↓</div>
+    <div class="loop-step">
+      <div class="loop-icon">二</div>
+      <div class="loop-text">「トリミング＝怖い場所」になる。</div>
+    </div>
+    <div class="loop-arrow">↓</div>
+    <div class="loop-step">
+      <div class="loop-icon">三</div>
+      <div class="loop-text">嫌がるほど、施術は難しくなる。</div>
+    </div>
+    <div class="loop-arrow">↓</div>
+    <div class="loop-step">
+      <div class="loop-icon">四</div>
+      <div class="loop-text">もっと怖くなる。もっと嫌がる。</div>
+    </div>
+  </div>
+
+  <div class="callout-box">
+    この負のループが始まると、<br>
+    高齢になったとき<strong>ケアができなくなる</strong>。<br>
+    毎回の通院が、<strong>飼い主にとっても苦痛</strong>になる。<br><br>
+    "ただの嫌い"では、終わりません。
+  </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<section class="quote-section">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">
+    本当に怖いのは、<br>
+    嫌がることに、<br>
+    慣れてしまうことです。
+  </p>
+  <p class="body-text" style="color: rgba(250,247,242,0.58); font-size:14px; line-height:2.2;">
+    「うちの子はこういう性格」と思い込んで、<br>
+    犬の感情サインを見落とす。<br>
+    <br>
+    でも、環境を変えた瞬間に、<br>
+    まったく別の顔を見せた子を、<br>
+    私は何頭も見てきました。
+  </p>
+  <p class="quote-author" style="margin-top: 32px;">— トリマーの言葉</p>
+</section>
+
+<!-- ── SECTION 4：共感 ── -->
+<section>
+  <p class="label">— 変わった瞬間</p>
+  <h2 class="serif-heading">
+    最初はみんな、<br>
+    半信半疑です。
+  </h2>
+
+  <div class="voice-card">
+    <p class="voice-tag">ミックス犬の飼い主より</p>
+    <p>「うちの子は無理だと思っていました。昔から嫌がるので、もう諦めていたんです。」</p>
+  </div>
+  <div class="voice-card">
+    <p class="voice-tag">トイプードルの飼い主より</p>
+    <p>「震えて、噛もうとして……。他のサロンでもそうだったので、そういう子なんだと。」</p>
+  </div>
+
+  <div class="story-indent" style="margin-top: 36px;">
+    <p class="body-text">
+      でも、少しずつ変わっていく。<br><br>
+      自分からサロンへ入るようになる。<br>
+      トリマーに甘えるようになる。<br>
+      帰りたがらなくなる。<br><br>
+      飼い主さんが、涙ぐむ瞬間もあります。
+    </p>
+  </div>
+
+  <div class="ornament" style="margin-top: 40px;">— —</div>
+
+  <p class="body-text" style="margin-top: 32px; text-align: center;">
+    トリミングは、ただ毛を切る場所じゃない。<br><br>
+    犬の"体験"を作る場所です。
+  </p>
+</section>
+
+<!-- ── SECTION 5：解決策 ── -->
+<section style="background: var(--warm-white);">
+  <p class="label">— 考え方の話</p>
+  <h2 class="serif-heading">
+    必要なのは、<br>
+    技術だけじゃ<em>ない</em>。
+  </h2>
+
+  <p class="body-text">
+    「安心できる記憶」を積み重ねれば、<br>
+    犬の反応は変わります。
+  </p>
+
+  <div class="solution-list">
+    <div class="solution-item"><div class="solution-dot"></div><p>犬の感情を丁寧に読むこと</p></div>
+    <div class="solution-item"><div class="solution-dot"></div><p>その子のペースを守る設計</p></div>
+    <div class="solution-item"><div class="solution-dot"></div><p>頭数優先にしない環境</p></div>
+    <div class="solution-item"><div class="solution-dot"></div><p>通わせ方そのものを変えること</p></div>
+    <div class="solution-item"><div class="solution-dot"></div><p>「早く終わらせる」より「安心を積む」思想</p></div>
+  </div>
+
+  <div class="callout-box">
+    私たちは、数を回すトリミングをやめました。<br><br>
+    1頭1頭の体験に向き合うことで、<br>
+    <strong>犬が変わる。飼い主が変わる。</strong>
+  </div>
+</section>
+
+<!-- ── OFFER ── -->
+<section class="offer-section">
+  <p class="label">— まずはお気軽に</p>
+  <h2 class="serif-heading">
+    LINEで、<br>
+    気軽に相談してください。
+  </h2>
+
+  <p class="body-text">
+    予約のご相談から、「うちの子でも大丈夫？」という不安まで、どんな些細なことでも構いません。
+  </p>
+
+  <div class="offer-card">
+    <p class="offer-card-title">
+      LINEでお気軽にどうぞ<br>
+      <span style="font-size:12px; opacity:0.45; font-family: var(--serif);">— 無料相談受付中</span>
+    </p>
+    <div class="offer-item"><span class="offer-check">✦</span><span>うちの子でも通えるか相談したい</span></div>
+    <div class="offer-item"><span class="offer-check">✦</span><span>嫌がる理由を知りたい</span></div>
+    <div class="offer-item"><span class="offer-check">✦</span><span>サロン選びで迷っている</span></div>
+    <div class="offer-item"><span class="offer-check">✦</span><span>初めてのトリミングで不安がある</span></div>
+    <div class="offer-item"><span class="offer-check">✦</span><span>予約や料金を確認したい</span></div>
+  </div>
+
+  <a href="https://line.me/R/ti/p/@youraccount" class="cta-button-line">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 3.25 1.73 6.122 4.376 7.855V22l3.978-2.19c.535.148 1.1.229 1.646.229 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2z"/></svg>
+    LINEで相談する
+  </a>
+  <p class="cta-sub">無料 ・ 返信は営業時間内にお届けします</p>
+</section>
+
+<!-- ── FILTER ── -->
+<section class="filter-section">
+  <p class="filter-label">— 正直に言います</p>
+  <h2 class="filter-heading">
+    「安い・早い」が最優先の方には、<br>
+    合わないと思います。
+  </h2>
+
+  <div class="filter-not">
+    <p>
+      流れ作業を求める方。<br>
+      価格だけで選びたい方。<br>
+      とにかく早く終わればいい方。<br>
+      <br>
+      <span style="opacity:0.4;">正直、私たちは向いていません。</span>
+    </p>
+  </div>
+
+  <p class="filter-bridge">でも、もしこう思うなら——</p>
+
+  <div class="filter-for">
+    <p>
+      この子に、少しでも安心してほしい。<br><br>
+      歳を重ねても、無理なく通わせたい。<br><br>
+      トリミングを、犬の"楽しみ"にしたい。
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER CTA ── -->
+<section class="footer-section">
+  <p class="label">— 最後に</p>
+  <p class="footer-serif">
+    トリミングは、<br>
+    犬が一生付き合う習慣です。<br><br>
+    だからこそ、<em>「我慢する場所」</em>にしてほしくない。<br><br>
+    おやつ。お散歩。<br>
+    そして、トリミング。<br><br>
+    その並びに入れてもらえるように。
+  </p>
+
+  <a href="https://line.me/R/ti/p/@youraccount" class="final-cta-line">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 3.25 1.73 6.122 4.376 7.855V22l3.978-2.19c.535.148 1.1.229 1.646.229 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2z"/></svg>
+    LINEで相談する
+  </a>
+  <a href="#" class="final-cta-alt">サロンについて詳しく見る</a>
+</section>
+
+</body>
+</html>
